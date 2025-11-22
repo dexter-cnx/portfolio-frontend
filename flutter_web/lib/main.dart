@@ -1,7 +1,15 @@
+import 'dart:async';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MyApp());
+  runZonedGuarded(() async {
+    await dotenv.load(fileName: ".env");
+    runApp(const MyApp());
+  },(e, stack) {
+    debugPrint(e.toString());
+    debugPrint(stack.toString());
+  },);
 }
 
 class MyApp extends StatelessWidget {
