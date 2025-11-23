@@ -79,7 +79,24 @@ class HomePage extends StatelessWidget {
                             itemCount: data.featured.length,
                             itemBuilder: (context, index) {
                               final p = data.featured[index];
-                              return FeaturedPortfolioCard(profile: p);
+                              return Row(
+                                children: data.featured
+                                    .map(
+                                      (p) => Expanded(
+                                    child: FeaturedPortfolioCard(
+                                      profile: p,
+                                      onTap: () {
+                                        Navigator.pushNamed(
+                                          context,
+                                          AppRoutes.publicDetail,
+                                          arguments: p.id,
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                )
+                                    .toList(),
+                              );
                             },
                           ),
                         ),
@@ -94,22 +111,40 @@ class HomePage extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 12),
-                      Padding(
-                        padding:
-                            const EdgeInsets.symmetric(horizontal: 16.0),
-                        child: Wrap(
-                          spacing: 16,
-                          runSpacing: 16,
-                          children: data.list
-                              .map(
-                                (p) => SizedBox(
-                                  width: 260,
-                                  child: PortfolioCard(profile: p),
-                                ),
-                              )
-                              .toList(),
-                        ),
-                      ),
+                      ListView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: data.list.length,
+                        itemBuilder: (context, index) {
+                          final p = data.list[index];
+                          return PortfolioCard(
+                            profile: p,
+                            onTap: () {
+                              Navigator.pushNamed(
+                                context,
+                                AppRoutes.publicDetail,
+                                arguments: p.id,
+                              );
+                            },
+                          );
+                        },
+                      )
+                      // Padding(
+                      //   padding:
+                      //       const EdgeInsets.symmetric(horizontal: 16.0),
+                      //   child: Wrap(
+                      //     spacing: 16,
+                      //     runSpacing: 16,
+                      //     children: data.list
+                      //         .map(
+                      //           (p) => SizedBox(
+                      //             width: 260,
+                      //             child: PortfolioCard(profile: p),
+                      //           ),
+                      //         )
+                      //         .toList(),
+                      //   ),
+                      // ),
                     ],
                   ),
                 );

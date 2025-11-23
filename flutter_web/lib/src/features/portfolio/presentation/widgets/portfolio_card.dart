@@ -1,32 +1,36 @@
 import 'package:flutter/material.dart';
-
 import '../../domain/entities/profile.dart';
 
 class PortfolioCard extends StatelessWidget {
   final Profile profile;
+  final VoidCallback? onTap;
 
-  const PortfolioCard({super.key, required this.profile});
+  const PortfolioCard({
+    super.key,
+    required this.profile,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final fullName = '${profile.firstName} ${profile.lastName}'.trim();
+
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(12.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              '${profile.firstName} ${profile.lastName}',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              profile.about ?? '',
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ],
+      child: ListTile(
+        onTap: onTap,
+        leading: CircleAvatar(
+          child: Text(
+            fullName.isNotEmpty ? fullName[0].toUpperCase() : '?',
+          ),
         ),
+        title: Text(fullName.isEmpty ? 'Unnamed' : fullName),
+        subtitle: profile.about != null && profile.about!.isNotEmpty
+            ? Text(
+          profile.about!,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        )
+            : null,
       ),
     );
   }

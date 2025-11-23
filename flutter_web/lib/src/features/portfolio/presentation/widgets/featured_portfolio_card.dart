@@ -1,62 +1,72 @@
 import 'package:flutter/material.dart';
-
 import '../../domain/entities/profile.dart';
 
 class FeaturedPortfolioCard extends StatelessWidget {
   final Profile profile;
+  final VoidCallback? onTap;
 
-  const FeaturedPortfolioCard({super.key, required this.profile});
+  const FeaturedPortfolioCard({
+    super.key,
+    required this.profile,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final fullName = '${profile.firstName} ${profile.lastName}'.trim();
+
     return Card(
-      margin: const EdgeInsets.all(16),
-      clipBehavior: Clip.hardEdge,
-      child: Stack(
-        children: [
-          Positioned.fill(
-            child: Container(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Colors.blueGrey, Colors.black87],
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
+      elevation: 4,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              CircleAvatar(
+                radius: 28,
+                backgroundImage: profile.avatarUrl != null &&
+                    profile.avatarUrl!.isNotEmpty
+                    ? NetworkImage(profile.avatarUrl!)
+                    : null,
+                child: (profile.avatarUrl == null ||
+                    profile.avatarUrl!.isEmpty)
+                    ? Text(
+                  fullName.isNotEmpty
+                      ? fullName[0].toUpperCase()
+                      : '?',
+                )
+                    : null,
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      fullName.isEmpty ? 'Unnamed' : fullName,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    if (profile.about != null &&
+                        profile.about!.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(
+                          profile.about!,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                  ],
                 ),
               ),
-            ),
+            ],
           ),
-          Positioned.fill(
-            child: Container(
-              color: Colors.black.withOpacity(0.3),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(24.0),
-            child: Align(
-              alignment: Alignment.bottomLeft,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '${profile.firstName} ${profile.lastName}',
-                    style: Theme.of(context)
-                        .textTheme
-                        .headlineSmall
-                        ?.copyWith(color: Colors.white),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    profile.about ?? '',
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: Colors.white70),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

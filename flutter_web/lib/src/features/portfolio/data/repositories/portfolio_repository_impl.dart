@@ -13,30 +13,27 @@ class PortfolioRepositoryImpl implements PortfolioRepository {
   PortfolioRepositoryImpl(this.remote);
 
   @override
-  Future<MyPortfolio> getMyPortfolio() async {
-    final MyPortfolioModel model = await remote.getMyPortfolio();
-    return model;
-  }
-
-  @override
   Future<PublicPortfolios> getPublicPortfolios() async {
     final PublicPortfoliosModel model = await remote.getPublicPortfolios();
     return model;
   }
 
   @override
+  Future<MyPortfolio> getMyPortfolio() async {
+    final MyPortfolioModel model = await remote.getMyPortfolio();
+    return model;
+  }
+
+  @override
+  Future<MyPortfolio> getPublicPortfolioDetail(String profileId) async {
+    final MyPortfolioModel model =
+    await remote.getPublicPortfolioDetail(profileId);
+    return model;
+  }
+
+  @override
   Future<Profile> updateProfile(Profile profile) async {
-    final model = ProfileModel(
-      id: profile.id,
-      userId: profile.userId,
-      firstName: profile.firstName,
-      lastName: profile.lastName,
-      email: profile.email,
-      phone: profile.phone,
-      about: profile.about,
-      avatarUrl: profile.avatarUrl,
-      isFeatured: profile.isFeatured,
-    );
+    final model = ProfileModel.fromEntity(profile);
     final updated = await remote.updateProfile(model);
     return updated;
   }

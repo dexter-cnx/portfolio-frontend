@@ -6,4 +6,6 @@ abstract class PortfolioRepository {
   Future<PublicPortfolios> getPublicPortfolios();
   Future<MyPortfolio> getMyPortfolio();
   Future<Profile> updateProfile(Profile profile);
+
+  Future<MyPortfolio> getPublicPortfolioDetail(String profileId);
 }

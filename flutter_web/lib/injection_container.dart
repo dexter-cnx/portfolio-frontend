@@ -21,6 +21,7 @@ import 'src/features/portfolio/domain/repositories/portfolio_repository.dart';
 import 'src/features/portfolio/domain/usecases/get_my_portfolio.dart';
 import 'src/features/portfolio/domain/usecases/get_public_portfolios.dart';
 import 'src/features/portfolio/domain/usecases/update_profile.dart';
+import 'src/features/portfolio/domain/usecases/get_public_portfolio_detail.dart';
 import 'src/features/portfolio/presentation/controllers/dashboard_controller.dart';
 
 final sl = GetIt.instance;
@@ -74,5 +75,8 @@ Future<void> initInjection() async {
       getMyPortfolioUsecase: sl<GetMyPortfolio>(),
       updateProfileUsecase: sl<UpdateProfile>(),
     ),
+  );
+  sl.registerLazySingleton<GetPublicPortfolioDetail>(
+        () => GetPublicPortfolioDetail(sl<PortfolioRepository>()),
   );
 }
